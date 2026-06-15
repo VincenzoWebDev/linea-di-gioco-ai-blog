@@ -56,3 +56,7 @@ jobs:
             if systemctl list-unit-files | grep -q '^inertia-ssr\.service'; then
               sudo systemctl restart inertia-ssr.service
             fi
+
+            if systemctl list-unit-files | grep -q '^nightwatch-agent\.service'; then
+              sudo systemctl restart nightwatch-agent.service
+            fi
