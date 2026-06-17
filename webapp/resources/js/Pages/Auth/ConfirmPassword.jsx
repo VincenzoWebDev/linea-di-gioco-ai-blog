@@ -27,7 +27,7 @@ export default function ConfirmPassword() {
         <GuestLayout>
             <Head title="Confirm Password" />
 
-            <div className="mb-4 text-sm text-gray-600">
+            <div className="mb-4 text-sm text-slate-400 leading-relaxed">
                 This is a secure area of the application. Please confirm your password before continuing.
             </div>
 
@@ -49,7 +49,7 @@ export default function ConfirmPassword() {
                 </div>
 
                 <div className="flex items-center justify-end mt-4">
-                    <PrimaryButton className="ms-4" disabled={processing}>
+                    <PrimaryButton className="ms-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white" disabled={processing}>
                         Confirm
                     </PrimaryButton>
                 </div>

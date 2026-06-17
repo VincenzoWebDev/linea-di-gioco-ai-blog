@@ -103,29 +103,27 @@ export default function Posts({
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Articoli
+                <h2 className="text-xl font-serif font-semibold leading-tight text-white">
+                    Gestione Articoli
                 </h2>
             }
         >
             <Head title="Articoli" />
 
-            <div className="py-10">
-                <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-                    <PostsManagementCard
-                        articles={articleRows}
-                        paginationLinks={paginationLinks}
-                        categories={categories}
-                        filters={tableFilters}
-                        onFilterChange={updateFilters}
-                        onFilterReset={resetFilters}
-                        onToggleSort={toggleSort}
-                        sortLabel={sortLabel}
-                        onCreateClick={openCreate}
-                        onEdit={openEdit}
-                        onDelete={handleDelete}
-                    />
-                </div>
+            <div className="py-6">
+                <PostsManagementCard
+                    articles={articleRows}
+                    paginationLinks={paginationLinks}
+                    categories={categories}
+                    filters={tableFilters}
+                    onFilterChange={updateFilters}
+                    onFilterReset={resetFilters}
+                    onToggleSort={toggleSort}
+                    sortLabel={sortLabel}
+                    onCreateClick={openCreate}
+                    onEdit={openEdit}
+                    onDelete={handleDelete}
+                />
             </div>
 
             <CreateArticleModal

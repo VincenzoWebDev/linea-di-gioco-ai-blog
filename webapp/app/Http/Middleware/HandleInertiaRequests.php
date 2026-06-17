@@ -59,6 +59,7 @@ class HandleInertiaRequests extends Middleware
             'geopoliticalTensions' => fn () => app(GeopoliticalTensionService::class)
                 ->topForHeader()
                 ->all(),
+            'settings' => fn () => \App\Models\Setting::getAllSettings(),
         ];
     }
 }

@@ -14,8 +14,8 @@ export default function CreateArticleModal({
     return (
         <Modal show={show} onClose={onClose} maxWidth="2xl">
             <div className="p-6">
-                <h3 className="text-lg font-semibold text-slate-900">Nuovo articolo</h3>
-                <p className="mt-1 text-sm text-slate-500">Inserisci i dettagli principali.</p>
+                <h3 className="text-lg font-serif font-semibold text-white border-b border-[#1C2333]/50 pb-3">Nuovo Articolo</h3>
+                <p className="mt-2 text-sm text-slate-400">Compila i campi sottostanti per redigere o registrare un nuovo report geopolitico.</p>
                 <ArticleForm
                     form={form}
                     categories={categories}

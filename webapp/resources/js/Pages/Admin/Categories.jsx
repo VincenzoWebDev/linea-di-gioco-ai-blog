@@ -4,7 +4,7 @@ import { Head, Link, router, useForm } from "@inertiajs/react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/Components/ui/card";
 import Modal from "@/Components/Modal";
 import InputError from "@/Components/InputError";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2, Search, X } from "lucide-react";
 
 export default function Categories({
     auth,
@@ -84,138 +84,161 @@ export default function Categories({
     return (
         <AuthenticatedLayout
             user={auth.user}
-            header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">Categorie</h2>}
+            header={
+                <h2 className="font-serif font-semibold text-xl text-white leading-tight">
+                    Gestione Categorie
+                </h2>
+            }
         >
-            <Head title="Categorie" />
+            <Head title="Gestione Categorie" />
 
-            <div className="py-10">
-                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                    <Card>
-                        <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                            <div>
-                                <CardTitle>Gestione categorie</CardTitle>
-                                <CardDescription>Usate per classificare articoli manuali e AI.</CardDescription>
-                            </div>
-                            <button
-                                type="button"
-                                onClick={() => setShowCreate(true)}
-                                className="inline-flex items-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
-                            >
-                                <Plus className="h-4 w-4" />
-                                Nuova categoria
-                            </button>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="py-6">
+                <Card className="border-[#1C2333] bg-[#131823]">
+                    <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#1C2333]/50 pb-6">
+                        <div>
+                            <CardTitle className="text-white">Lista Categorie</CardTitle>
+                            <CardDescription className="text-slate-400">Classificazione degli articoli geopolitici e dei flussi AI.</CardDescription>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setShowCreate(true)}
+                            className="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 active:bg-indigo-800 shadow-sm"
+                        >
+                            <Plus className="h-4 w-4" />
+                            Nuova Categoria
+                        </button>
+                    </CardHeader>
+                    <CardContent className="p-6">
+                        
+                        {/* Sezione Filtri / Ricerca */}
+                        <div className="mb-6 max-w-md">
+                            <div className="relative rounded-md shadow-sm">
+                                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                                    <Search className="h-4 w-4 text-slate-500" />
+                                </div>
                                 <input
-                                    className="w-full rounded-md border border-slate-200 px-3 py-2 text-sm sm:max-w-sm"
+                                    type="text"
+                                    className="w-full rounded-md border border-[#1C2333] bg-[#0E1116] pl-9 pr-8 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:ring-indigo-500 transition duration-150"
                                     placeholder="Cerca categoria..."
                                     value={search}
                                     onChange={(e) => handleSearchChange(e.target.value)}
                                 />
+                                {search && (
+                                    <button 
+                                        type="button"
+                                        onClick={() => handleSearchChange("")}
+                                        className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-white"
+                                    >
+                                        <X className="h-4 w-4" />
+                                    </button>
+                                )}
                             </div>
+                        </div>
 
-                            <div className="overflow-x-auto">
-                                <table className="min-w-full text-sm">
-                                    <thead className="border-b border-slate-200 text-slate-500">
-                                        <tr className="text-left">
-                                            <th className="py-3 pr-4 font-medium">ID</th>
-                                            <th className="py-3 pr-4 font-medium">Nome</th>
-                                            <th className="py-3 pr-4 font-medium">Slug</th>
-                                            <th className="py-3 pr-4 font-medium">Stato</th>
-                                            <th className="py-3 pr-4 font-medium text-right">Azioni</th>
+                        {/* Tabella Categorie */}
+                        <div className="overflow-x-auto rounded-xl border border-[#1C2333] bg-[#0E1116]">
+                            <table className="min-w-full text-sm divide-y divide-[#1C2333]">
+                                <thead className="bg-[#111622] text-slate-400 font-mono text-xs uppercase tracking-wider">
+                                    <tr>
+                                        <th className="py-3 px-6 text-left font-semibold">ID</th>
+                                        <th className="py-3 px-6 text-left font-semibold">Nome</th>
+                                        <th className="py-3 px-6 text-left font-semibold">Slug</th>
+                                        <th className="py-3 px-6 text-left font-semibold">Stato</th>
+                                        <th className="py-3 px-6 text-right font-semibold">Azioni</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-[#1C2333]/50">
+                                    {rows.length === 0 && (
+                                        <tr>
+                                            <td className="py-8 text-center text-slate-400 font-medium" colSpan="5">
+                                                Nessuna categoria presente.
+                                            </td>
                                         </tr>
-                                    </thead>
-                                    <tbody>
-                                        {rows.length === 0 && (
-                                            <tr>
-                                                <td className="py-6 text-slate-500" colSpan="5">
-                                                    Nessuna categoria presente.
-                                                </td>
-                                            </tr>
-                                        )}
-                                        {rows.map((category) => (
-                                            <tr key={category.id} className="border-b border-slate-100">
-                                                <td className="py-4 pr-4 text-slate-600">{category.id}</td>
-                                                <td className="py-4 pr-4 text-slate-900 font-medium">{category.name}</td>
-                                                <td className="py-4 pr-4 text-slate-600">{category.slug}</td>
-                                                <td className="py-4 pr-4">
-                                                    <span
-                                                        className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${
-                                                            category.is_active
-                                                                ? "bg-emerald-100 text-emerald-700"
-                                                                : "bg-slate-100 text-slate-600"
-                                                        }`}
-                                                    >
-                                                        {category.is_active ? "attiva" : "disattiva"}
-                                                    </span>
-                                                </td>
-                                                <td className="py-4 pr-4">
-                                                    <div className="flex items-center justify-end gap-2">
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => openEdit(category)}
-                                                            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 text-slate-600 transition hover:bg-slate-50"
-                                                            aria-label="Modifica"
-                                                        >
-                                                            <Pencil className="h-4 w-4" />
-                                                        </button>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => handleDelete(category)}
-                                                            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 text-rose-600 transition hover:bg-rose-50"
-                                                            aria-label="Elimina"
-                                                        >
-                                                            <Trash2 className="h-4 w-4" />
-                                                        </button>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            {links.length > 3 && (
-                                <div className="mt-4 flex flex-wrap items-center gap-2">
-                                    {links.map((link, idx) => {
-                                        const label = link.label.replace("&laquo;", "«").replace("&raquo;", "»");
-                                        if (!link.url) {
-                                            return (
+                                    )}
+                                    {rows.map((category) => (
+                                        <tr key={category.id} className="hover:bg-[#1C2333]/20 transition duration-150 text-slate-300">
+                                            <td className="py-4 px-6 font-mono text-xs text-slate-500">{category.id}</td>
+                                            <td className="py-4 px-6 text-white font-semibold">{category.name}</td>
+                                            <td className="py-4 px-6 font-mono text-xs text-indigo-400">{category.slug}</td>
+                                            <td className="py-4 px-6">
                                                 <span
-                                                    key={`${idx}-${label}`}
-                                                    className="rounded-md border border-slate-200 px-3 py-1 text-sm text-slate-400"
+                                                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold border uppercase tracking-wider ${
+                                                        category.is_active
+                                                            ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                                                            : "bg-slate-500/10 text-slate-400 border-slate-500/20"
+                                                    }`}
                                                 >
-                                                    {label}
+                                                    <span className={`h-1.5 w-1.5 rounded-full mr-1.5 ${category.is_active ? "bg-emerald-500" : "bg-slate-500"}`} />
+                                                    {category.is_active ? "Attiva" : "Disattiva"}
                                                 </span>
-                                            );
-                                        }
+                                            </td>
+                                            <td className="py-4 px-6">
+                                                <div className="flex items-center justify-end gap-2">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => openEdit(category)}
+                                                        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#1C2333] bg-[#111622] text-slate-300 hover:text-white hover:bg-[#1C2333] transition"
+                                                        aria-label="Modifica"
+                                                    >
+                                                        <Pencil className="h-3.5 w-3.5" />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleDelete(category)}
+                                                        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-rose-500/20 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 hover:text-rose-300 transition"
+                                                        aria-label="Elimina"
+                                                    >
+                                                        <Trash2 className="h-3.5 w-3.5" />
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {/* Paginazione */}
+                        {links.length > 3 && (
+                            <div className="mt-6 flex flex-wrap items-center justify-end gap-2">
+                                {links.map((link, idx) => {
+                                    const label = link.label.replace("&laquo;", "«").replace("&raquo;", "»");
+                                    if (!link.url) {
                                         return (
-                                            <Link
+                                            <span
                                                 key={`${idx}-${label}`}
-                                                href={link.url}
-                                                preserveScroll
-                                                preserveState
-                                                className={`rounded-md border px-3 py-1 text-sm ${
-                                                    link.active
-                                                        ? "border-slate-900 bg-slate-900 text-white"
-                                                        : "border-slate-200 text-slate-700 hover:bg-slate-50"
-                                                }`}
+                                                className="rounded-md border border-[#1C2333] px-3 py-1.5 text-xs font-semibold text-slate-500 bg-[#111622]"
                                             >
                                                 {label}
-                                            </Link>
+                                            </span>
                                         );
-                                    })}
-                                </div>
-                            )}
-                        </CardContent>
-                    </Card>
-                </div>
+                                    }
+                                    return (
+                                        <Link
+                                            key={`${idx}-${label}`}
+                                            href={link.url}
+                                            preserveScroll
+                                            preserveState
+                                            className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
+                                                link.active
+                                                    ? "border-indigo-500 bg-indigo-600 text-white shadow-sm"
+                                                    : "border-[#1C2333] bg-[#111622] text-slate-300 hover:bg-[#1C2333] hover:text-white"
+                                            }`}
+                                        >
+                                            {label}
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </CardContent>
+                </Card>
             </div>
 
+            {/* Modal Creazione */}
             <Modal show={showCreate} onClose={() => setShowCreate(false)} maxWidth="lg">
                 <div className="p-6">
-                    <h3 className="text-lg font-semibold text-slate-900">Nuova categoria</h3>
+                    <h3 className="text-lg font-serif font-semibold text-white border-b border-[#1C2333] pb-3">Nuova Categoria</h3>
                     <form
                         onSubmit={(e) => {
                             e.preventDefault();
@@ -229,65 +252,73 @@ export default function Categories({
                         }}
                         className="mt-5 space-y-4"
                     >
-                        <div>
-                            <label className="text-xs font-medium text-slate-600">Nome</label>
+                        <div className="space-y-1.5">
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-400">Nome</label>
                             <input
-                                className="mt-2 w-full rounded-md border border-slate-200 px-3 py-2 text-sm"
+                                className="w-full rounded-md border border-[#1C2333] bg-[#0E1116] px-3 py-2 text-sm text-white focus:border-indigo-500 focus:ring-indigo-500 placeholder-slate-500 transition"
                                 value={createForm.data.name}
                                 onChange={(e) => createForm.setData("name", e.target.value)}
+                                placeholder="es. Politica Estera"
+                                required
                             />
                             <InputError message={createForm.errors.name} className="mt-1" />
                         </div>
-                        <div>
-                            <label className="text-xs font-medium text-slate-600">Slug (opzionale)</label>
+                        <div className="space-y-1.5">
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-400">Slug (opzionale)</label>
                             <input
-                                className="mt-2 w-full rounded-md border border-slate-200 px-3 py-2 text-sm"
+                                className="w-full rounded-md border border-[#1C2333] bg-[#0E1116] px-3 py-2 text-sm text-white focus:border-indigo-500 focus:ring-indigo-500 placeholder-slate-500 transition"
                                 value={createForm.data.slug}
                                 onChange={(e) => createForm.setData("slug", e.target.value)}
+                                placeholder="es. politica-estera"
                             />
                             <InputError message={createForm.errors.slug} className="mt-1" />
                         </div>
-                        <div>
-                            <label className="text-xs font-medium text-slate-600">Descrizione</label>
+                        <div className="space-y-1.5">
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-400">Descrizione</label>
                             <textarea
                                 rows="3"
-                                className="mt-2 w-full rounded-md border border-slate-200 px-3 py-2 text-sm"
+                                className="w-full rounded-md border border-[#1C2333] bg-[#0E1116] px-3 py-2 text-sm text-white focus:border-indigo-500 focus:ring-indigo-500 placeholder-slate-500 transition"
                                 value={createForm.data.description}
                                 onChange={(e) => createForm.setData("description", e.target.value)}
+                                placeholder="Fornisci una descrizione per questa categoria..."
                             />
                             <InputError message={createForm.errors.description} className="mt-1" />
                         </div>
-                        <label className="inline-flex items-center gap-2 text-sm text-slate-700">
-                            <input
-                                type="checkbox"
-                                checked={createForm.data.is_active}
-                                onChange={(e) => createForm.setData("is_active", e.target.checked)}
-                            />
-                            Categoria attiva
-                        </label>
-                        <div className="flex justify-end gap-2">
+                        <div className="pt-2">
+                            <label className="inline-flex items-center gap-2.5 text-sm text-slate-300 hover:text-white cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    className="rounded border-[#1C2333] bg-[#0E1116] text-indigo-600 focus:ring-indigo-500 focus:ring-offset-[#131823]"
+                                    checked={createForm.data.is_active}
+                                    onChange={(e) => createForm.setData("is_active", e.target.checked)}
+                                />
+                                Categoria attiva
+                            </label>
+                        </div>
+                        <div className="flex justify-end gap-3 pt-4 border-t border-[#1C2333] mt-6">
                             <button
                                 type="button"
                                 onClick={() => setShowCreate(false)}
-                                className="rounded-md border border-slate-200 px-4 py-2 text-sm text-slate-600"
+                                className="rounded-md border border-[#1C2333] bg-[#111622] hover:bg-[#1C2333] px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white transition"
                             >
                                 Annulla
                             </button>
                             <button
                                 type="submit"
                                 disabled={createForm.processing}
-                                className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+                                className="rounded-md bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm font-semibold text-white shadow-sm transition"
                             >
-                                Salva
+                                {createForm.processing ? "Salvataggio..." : "Salva"}
                             </button>
                         </div>
                     </form>
                 </div>
             </Modal>
 
+            {/* Modal Modifica */}
             <Modal show={showEdit} onClose={() => setShowEdit(false)} maxWidth="lg">
                 <div className="p-6">
-                    <h3 className="text-lg font-semibold text-slate-900">Modifica categoria</h3>
+                    <h3 className="text-lg font-serif font-semibold text-white border-b border-[#1C2333] pb-3">Modifica Categoria</h3>
                     <form
                         onSubmit={(e) => {
                             e.preventDefault();
@@ -304,56 +335,60 @@ export default function Categories({
                         }}
                         className="mt-5 space-y-4"
                     >
-                        <div>
-                            <label className="text-xs font-medium text-slate-600">Nome</label>
+                        <div className="space-y-1.5">
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-400">Nome</label>
                             <input
-                                className="mt-2 w-full rounded-md border border-slate-200 px-3 py-2 text-sm"
+                                className="w-full rounded-md border border-[#1C2333] bg-[#0E1116] px-3 py-2 text-sm text-white focus:border-indigo-500 focus:ring-indigo-500 transition"
                                 value={editForm.data.name}
                                 onChange={(e) => editForm.setData("name", e.target.value)}
+                                required
                             />
                             <InputError message={editForm.errors.name} className="mt-1" />
                         </div>
-                        <div>
-                            <label className="text-xs font-medium text-slate-600">Slug</label>
+                        <div className="space-y-1.5">
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-400">Slug</label>
                             <input
-                                className="mt-2 w-full rounded-md border border-slate-200 px-3 py-2 text-sm"
+                                className="w-full rounded-md border border-[#1C2333] bg-[#0E1116] px-3 py-2 text-sm text-white focus:border-indigo-500 focus:ring-indigo-500 transition"
                                 value={editForm.data.slug}
                                 onChange={(e) => editForm.setData("slug", e.target.value)}
                             />
                             <InputError message={editForm.errors.slug} className="mt-1" />
                         </div>
-                        <div>
-                            <label className="text-xs font-medium text-slate-600">Descrizione</label>
+                        <div className="space-y-1.5">
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-400">Descrizione</label>
                             <textarea
                                 rows="3"
-                                className="mt-2 w-full rounded-md border border-slate-200 px-3 py-2 text-sm"
+                                className="w-full rounded-md border border-[#1C2333] bg-[#0E1116] px-3 py-2 text-sm text-white focus:border-indigo-500 focus:ring-indigo-500 transition"
                                 value={editForm.data.description}
                                 onChange={(e) => editForm.setData("description", e.target.value)}
                             />
                             <InputError message={editForm.errors.description} className="mt-1" />
                         </div>
-                        <label className="inline-flex items-center gap-2 text-sm text-slate-700">
-                            <input
-                                type="checkbox"
-                                checked={editForm.data.is_active}
-                                onChange={(e) => editForm.setData("is_active", e.target.checked)}
-                            />
-                            Categoria attiva
-                        </label>
-                        <div className="flex justify-end gap-2">
+                        <div className="pt-2">
+                            <label className="inline-flex items-center gap-2.5 text-sm text-slate-300 hover:text-white cursor-pointer select-none">
+                                <input
+                                    type="checkbox"
+                                    className="rounded border-[#1C2333] bg-[#0E1116] text-indigo-600 focus:ring-indigo-500 focus:ring-offset-[#131823]"
+                                    checked={editForm.data.is_active}
+                                    onChange={(e) => editForm.setData("is_active", e.target.checked)}
+                                />
+                                Categoria attiva
+                            </label>
+                        </div>
+                        <div className="flex justify-end gap-3 pt-4 border-t border-[#1C2333] mt-6">
                             <button
                                 type="button"
                                 onClick={() => setShowEdit(false)}
-                                className="rounded-md border border-slate-200 px-4 py-2 text-sm text-slate-600"
+                                className="rounded-md border border-[#1C2333] bg-[#111622] hover:bg-[#1C2333] px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white transition"
                             >
                                 Annulla
                             </button>
                             <button
                                 type="submit"
                                 disabled={editForm.processing}
-                                className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+                                className="rounded-md bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm font-semibold text-white shadow-sm transition"
                             >
-                                Aggiorna
+                                {editForm.processing ? "Aggiornamento..." : "Aggiorna"}
                             </button>
                         </div>
                     </form>
@@ -362,4 +397,3 @@ export default function Categories({
         </AuthenticatedLayout>
     );
 }
-

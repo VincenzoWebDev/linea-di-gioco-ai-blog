@@ -25,18 +25,18 @@ export default function PostsManagementCard({
 }) {
     return (
         <Card>
-            <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#1C2333]/50 pb-6">
                 <div>
-                    <CardTitle>Gestione articoli</CardTitle>
-                    <CardDescription>Lista articoli con stato editoriale.</CardDescription>
+                    <CardTitle className="text-white">Gestione Articoli</CardTitle>
+                    <CardDescription>Lista degli articoli geopolitici redatti manualmente o generati dall'AI.</CardDescription>
                 </div>
                 <button
                     type="button"
                     onClick={onCreateClick}
-                    className="inline-flex items-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
+                    className="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 active:bg-indigo-800 shadow-sm"
                 >
                     <Plus className="h-4 w-4" />
-                    Nuovo articolo
+                    Nuovo Articolo
                 </button>
             </CardHeader>
             <CardContent>

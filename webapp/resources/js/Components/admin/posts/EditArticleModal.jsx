@@ -24,8 +24,8 @@ export default function EditArticleModal({
     return (
         <Modal show={show} onClose={onClose} maxWidth="2xl">
             <div className="p-6">
-                <h3 className="text-lg font-semibold text-slate-900">Modifica articolo</h3>
-                <p className="mt-1 text-sm text-slate-500">Aggiorna i dettagli principali.</p>
+                <h3 className="text-lg font-serif font-semibold text-white border-b border-[#1C2333]/50 pb-3">Modifica Articolo</h3>
+                <p className="mt-2 text-sm text-slate-400">Aggiorna le informazioni principali o la formattazione dell'articolo.</p>
                 <ArticleForm
                     form={form}
                     categories={categories}

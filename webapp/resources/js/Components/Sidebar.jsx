@@ -2,13 +2,11 @@ import { useState } from "react";
 import { Link, usePage } from "@inertiajs/react";
 import {
     LayoutDashboard,
-    FileText,
     Newspaper,
     Tags,
     Globe2,
     Settings,
     Image as ImageIcon,
-    Users,
 } from "lucide-react";
 
 export default function Sidebar() {
@@ -41,13 +39,6 @@ export default function Sidebar() {
             Icon: Globe2,
             isActive: (path) => path.startsWith("/admin/tensions"),
         },
-        
-        {
-            label: "Pagine",
-            href: route("admin.pages.index"),
-            Icon: FileText,
-            isActive: (path) => path.startsWith("/admin/pages"),
-        },
         {
             label: "Impostazioni",
             href: route("admin.settings.index"),
@@ -60,30 +51,24 @@ export default function Sidebar() {
             Icon: ImageIcon,
             isActive: (path) => path.startsWith("/admin/media"),
         },
-        {
-            label: "Utenti",
-            href: route("admin.users.index"),
-            Icon: Users,
-            isActive: (path) => path.startsWith("/admin/users"),
-        },
     ];
 
     return (
         <aside
-            className={`hidden md:flex md:flex-col bg-white border-r border-gray-200 transition-all duration-200 ${
+            className={`hidden md:flex md:flex-col bg-[#111622] border-r border-[#1C2333] transition-all duration-200 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto ${
                 isCollapsed ? "w-16" : "w-64"
             }`}
         >
-            <div className="flex items-center justify-between h-16 px-4 border-b border-gray-100">
+            <div className="flex items-center justify-between h-16 px-4 border-b border-[#1C2333]">
                 {!isCollapsed && (
-                    <div className="text-sm font-semibold text-gray-700">
-                        Admin
+                    <div className="text-xs font-bold font-serif uppercase tracking-widest text-slate-300">
+                        Navigazione
                     </div>
                 )}
                 <button
                     type="button"
                     onClick={() => setIsCollapsed((previous) => !previous)}
-                    className="inline-flex items-center justify-center h-8 w-8 rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition"
+                    className="inline-flex items-center justify-center h-8 w-8 rounded-md text-slate-400 hover:bg-[#1C2333] hover:text-white transition"
                     aria-label="Toggle sidebar"
                 >
                     <svg
@@ -107,16 +92,18 @@ export default function Sidebar() {
                         <Link
                             key={item.label}
                             href={item.href}
-                            className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition ${
+                            className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-all duration-150 ${
                                 isActive
-                                    ? "bg-gray-100 text-gray-900"
-                                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                                    ? "bg-indigo-600/10 text-indigo-400 border-l-2 border-indigo-500 pl-2.5"
+                                    : "text-slate-400 hover:bg-[#131823] hover:text-white border-l-2 border-transparent"
                             }`}
                         >
-                            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-gray-100 text-gray-600">
+                            <span className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors ${
+                                isActive ? "bg-indigo-500/15 text-indigo-400" : "bg-[#131823] text-slate-400"
+                            }`}>
                                 <item.Icon className="h-4 w-4" />
                             </span>
-                            {!isCollapsed && <span>{item.label}</span>}
+                            {!isCollapsed && <span className="truncate">{item.label}</span>}
                         </Link>
                     );
                 })}

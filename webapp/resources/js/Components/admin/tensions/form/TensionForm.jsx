@@ -2,7 +2,7 @@ import { articleOptionLabel } from "@/lib/admin/tensions";
 import TensionFormField from "@/Components/admin/tensions/form/TensionFormField";
 
 const inputClassName =
-    "mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm";
+    "mt-1.5 w-full rounded-md border border-[#1C2333] bg-[#0E1116] text-white px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500 placeholder-slate-500 transition duration-150";
 
 export default function TensionForm({
     form,
@@ -25,6 +25,7 @@ export default function TensionForm({
                         className={inputClassName}
                         value={form.data.region_name}
                         onChange={(e) => form.setData("region_name", e.target.value)}
+                        placeholder="Es. USA, Iran, Cina"
                     />
                 </TensionFormField>
                 <TensionFormField
@@ -48,6 +49,7 @@ export default function TensionForm({
                         className={inputClassName}
                         value={form.data.risk_score}
                         onChange={(e) => form.setData("risk_score", e.target.value)}
+                        placeholder="Es. 75"
                     />
                 </TensionFormField>
                 <TensionFormField label="Trend" error={form.errors.trend_direction}>
@@ -58,9 +60,9 @@ export default function TensionForm({
                             form.setData("trend_direction", e.target.value)
                         }
                     >
-                        <option value="stable">Stabile</option>
-                        <option value="rising">In crescita</option>
-                        <option value="falling">In calo</option>
+                        <option value="stable" className="bg-[#0E1116]">Stabile</option>
+                        <option value="rising" className="bg-[#0E1116]">In crescita</option>
+                        <option value="falling" className="bg-[#0E1116]">In calo</option>
                     </select>
                 </TensionFormField>
                 <TensionFormField label="Etichetta stato" error={form.errors.status_label}>
@@ -68,6 +70,7 @@ export default function TensionForm({
                         className={inputClassName}
                         value={form.data.status_label}
                         onChange={(e) => form.setData("status_label", e.target.value)}
+                        placeholder="Es. Tensioni militari nel Mar Cinese"
                     />
                 </TensionFormField>
                 <TensionFormField
@@ -82,11 +85,11 @@ export default function TensionForm({
                         }
                         required
                     >
-                        <option value="" disabled>
+                        <option value="" disabled className="bg-[#0E1116]">
                             Seleziona un articolo
                         </option>
                         {articles.map((article) => (
-                            <option key={article.id} value={String(article.id)}>
+                            <option key={article.id} value={String(article.id)} className="bg-[#0E1116]">
                                 {articleOptionLabel(article)}
                             </option>
                         ))}
@@ -98,6 +101,7 @@ export default function TensionForm({
                             className={inputClassName}
                             value={form.data.latitude}
                             onChange={(e) => form.setData("latitude", e.target.value)}
+                            placeholder="Lat"
                         />
                     </TensionFormField>
                     <TensionFormField label="Longitudine" error={form.errors.longitude}>
@@ -105,16 +109,17 @@ export default function TensionForm({
                             className={inputClassName}
                             value={form.data.longitude}
                             onChange={(e) => form.setData("longitude", e.target.value)}
+                            placeholder="Lng"
                         />
                     </TensionFormField>
                 </div>
             </div>
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-3 pt-4 border-t border-[#1C2333]/50 mt-6">
                 {onCancel && (
                     <button
                         type="button"
                         onClick={onCancel}
-                        className="rounded-md border border-slate-200 px-4 py-2 text-sm text-slate-600"
+                        className="rounded-md border border-[#1C2333] bg-[#111622] hover:bg-[#1C2333] px-4 py-2.5 text-sm font-semibold text-slate-300 hover:text-white transition duration-150"
                     >
                         Annulla
                     </button>
@@ -122,9 +127,9 @@ export default function TensionForm({
                 <button
                     type="submit"
                     disabled={form.processing}
-                    className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 disabled:opacity-60"
+                    className="rounded-md bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-150 disabled:opacity-50"
                 >
-                    {submitLabel}
+                    {form.processing ? "Salvataggio..." : submitLabel}
                 </button>
             </div>
         </form>

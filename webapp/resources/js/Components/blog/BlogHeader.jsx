@@ -7,7 +7,7 @@ import logo from "@/assets/linea-di-gioco-logo.webp";
 export default function BlogHeader() {
     const [isOpen, setIsOpen] = useState(false);
     const page = usePage();
-    const { geopoliticalTensions = [] } = page.props;
+    const { geopoliticalTensions = [], settings = {} } = page.props;
     const currentPath = normalizePath(page.url);
 
     const isHomeActive = currentPath === "/";
@@ -55,9 +55,9 @@ export default function BlogHeader() {
                         />
                     </div>
                     <div>
-                        <div className="font-serif text-lg">Linea di gioco</div>
+                        <div className="font-serif text-lg">{settings?.site_name || "Linea di gioco"}</div>
                         <div className="text-xs uppercase tracking-[0.3em] text-[#6B7280]">
-                            Geopolitica
+                            {settings?.site_subtitle || "Geopolitica"}
                         </div>
                     </div>
                 </Link>

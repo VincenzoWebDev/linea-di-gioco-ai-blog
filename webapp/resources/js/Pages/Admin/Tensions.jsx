@@ -80,8 +80,8 @@ export default function Tensions({
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800">
-                    Tensioni
+                <h2 className="text-xl font-serif font-semibold leading-tight text-white">
+                    Tensioni Geopolitiche
                 </h2>
             }
         >

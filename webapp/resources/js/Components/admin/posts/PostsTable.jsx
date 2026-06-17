@@ -8,46 +8,47 @@ export default function PostsTable({
     sortLabel,
 }) {
     return (
-        <div className="overflow-x-auto">
-            <table className="min-w-full text-sm">
-                <thead className="border-b border-slate-200 text-slate-500">
+        <div className="overflow-x-auto rounded-xl border border-[#1C2333] bg-[#0E1116] mt-6">
+            <table className="min-w-full text-sm divide-y divide-[#1C2333]">
+                <thead className="bg-[#111622] text-slate-400 font-mono text-xs uppercase tracking-wider">
                     <tr className="text-left">
-                        <th className="py-3 pr-4 font-medium">
-                            <button type="button" onClick={() => onToggleSort("id")}>
-                                ID{sortLabel("id")}
+                        <th className="py-3 px-6 font-semibold">
+                            <button type="button" onClick={() => onToggleSort("id")} className="hover:text-white transition">
+                                ID {sortLabel("id")}
                             </button>
                         </th>
-                        <th className="py-3 pr-4 font-medium">
-                            <button type="button" onClick={() => onToggleSort("title")}>
-                                Titolo{sortLabel("title")}
+                        <th className="py-3 px-6 font-semibold">
+                            <button type="button" onClick={() => onToggleSort("title")} className="hover:text-white transition">
+                                Titolo {sortLabel("title")}
                             </button>
                         </th>
-                        <th className="py-3 pr-4 font-medium">Categorie</th>
-                        <th className="py-3 pr-4 font-medium">
-                            <button type="button" onClick={() => onToggleSort("status")}>
-                                Stato{sortLabel("status")}
+                        <th className="py-3 px-6 font-semibold">Categorie</th>
+                        <th className="py-3 px-6 font-semibold">
+                            <button type="button" onClick={() => onToggleSort("status")} className="hover:text-white transition">
+                                Stato {sortLabel("status")}
                             </button>
                         </th>
-                        <th className="py-3 pr-4 font-medium">
+                        <th className="py-3 px-6 font-semibold">
                             <button
                                 type="button"
                                 onClick={() => onToggleSort("published_at")}
+                                className="hover:text-white transition"
                             >
-                                Pubblicazione{sortLabel("published_at")}
+                                Pubblicazione {sortLabel("published_at")}
                             </button>
                         </th>
-                        <th className="py-3 pr-4 font-medium">
-                            <button type="button" onClick={() => onToggleSort("created_at")}>
-                                Creato il{sortLabel("created_at")}
+                        <th className="py-3 px-6 font-semibold">
+                            <button type="button" onClick={() => onToggleSort("created_at")} className="hover:text-white transition">
+                                Creato {sortLabel("created_at")}
                             </button>
                         </th>
-                        <th className="py-3 pr-4 text-right font-medium">Azioni</th>
+                        <th className="py-3 px-6 text-right font-semibold">Azioni</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-[#1C2333]/50">
                     {articles.length === 0 && (
                         <tr>
-                            <td className="py-6 text-slate-500" colSpan="7">
+                            <td className="py-8 text-center text-slate-400 font-medium" colSpan="7">
                                 Nessun articolo presente.
                             </td>
                         </tr>

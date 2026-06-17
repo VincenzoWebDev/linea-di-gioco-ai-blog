@@ -1,7 +1,7 @@
 export const STATUS_STYLES = {
-    draft: "bg-slate-100 text-slate-700",
-    review: "bg-amber-100 text-amber-700",
-    published: "bg-emerald-100 text-emerald-700",
+    draft: "bg-slate-500/10 text-slate-400 border border-slate-500/20",
+    review: "bg-amber-500/10 text-amber-400 border border-amber-500/20",
+    published: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
 };
 
 export const DEFAULT_POST_FILTERS = {
