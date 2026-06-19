@@ -1,10 +1,9 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { useState, useEffect, useRef, useMemo } from "react";
-import { A as Authenticated } from "./AuthenticatedLayout-DLtSQ05l.mjs";
+import { C as Card, c as CardHeader, d as CardTitle, b as CardDescription, a as CardContent, A as Authenticated } from "./card-DEWmVoNM.mjs";
 import { router, useForm, Head } from "@inertiajs/react";
 import { Pencil, Trash2, Plus, Upload } from "lucide-react";
-import { C as Card, c as CardHeader, d as CardTitle, b as CardDescription, a as CardContent } from "./card-CC0R9nk3.mjs";
-import { A as AdminPagination } from "./AdminPagination-D6_hrmXq.mjs";
+import { A as AdminPagination } from "./AdminPagination-CV67zCmE.mjs";
 import { f as formatDateSlash } from "./formatters-BAb3XZ2i.mjs";
 import { M as Modal } from "./Modal-C7pW1JIc.mjs";
 import { I as InputError } from "./InputError-cRVTeK4i.mjs";

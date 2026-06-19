@@ -4,13 +4,13 @@ function AdminPagination({ links = [] }) {
   if (links.length <= 3) {
     return null;
   }
-  return /* @__PURE__ */ jsx("div", { className: "mt-4 flex flex-wrap items-center gap-2", children: links.map((link, idx) => {
+  return /* @__PURE__ */ jsx("div", { className: "mt-6 flex flex-wrap items-center justify-end gap-2", children: links.map((link, idx) => {
     const label = link.label.replace("&laquo;", "«").replace("&raquo;", "»");
     if (!link.url) {
       return /* @__PURE__ */ jsx(
         "span",
         {
-          className: "rounded-md border border-slate-200 px-3 py-1 text-sm text-slate-400",
+          className: "rounded-md border border-[#1C2333] px-3 py-1.5 text-xs font-semibold text-slate-500 bg-[#111622]",
           children: label
         },
         `${idx}-${label}`
@@ -22,7 +22,7 @@ function AdminPagination({ links = [] }) {
         href: link.url,
         preserveScroll: true,
         preserveState: true,
-        className: `rounded-md border px-3 py-1 text-sm ${link.active ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 text-slate-700 hover:bg-slate-50"}`,
+        className: `rounded-md border px-3 py-1.5 text-xs font-semibold transition ${link.active ? "border-indigo-500 bg-indigo-600 text-white shadow-sm" : "border-[#1C2333] bg-[#111622] text-slate-300 hover:bg-[#1C2333] hover:text-white"}`,
         children: label
       },
       `${idx}-${label}`

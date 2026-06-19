@@ -1,7 +1,6 @@
 import { jsxs, jsx } from "react/jsx-runtime";
-import { A as Authenticated } from "./AuthenticatedLayout-DLtSQ05l.mjs";
+import { A as Authenticated, C as Card, c as CardHeader, d as CardTitle, b as CardDescription, a as CardContent } from "./card-DEWmVoNM.mjs";
 import { Head } from "@inertiajs/react";
-import { C as Card, c as CardHeader, d as CardTitle, b as CardDescription, a as CardContent } from "./card-CC0R9nk3.mjs";
 import "react";
 import "./ApplicationLogo-CQvrqD8g.mjs";
 import "./SeoHead-Db0AKnQ7.mjs";

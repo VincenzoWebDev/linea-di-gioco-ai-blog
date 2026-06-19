@@ -1,5 +1,5 @@
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
-import { useState, createContext, useContext, Fragment as Fragment$1 } from "react";
+import React, { useState, createContext, useContext, Fragment as Fragment$1 } from "react";
 import { A as ApplicationLogo } from "./ApplicationLogo-CQvrqD8g.mjs";
 import { Link, usePage } from "@inertiajs/react";
 import { Transition } from "@headlessui/react";
@@ -59,7 +59,7 @@ const DropdownLink = ({ className = "", children, ...props }) => {
     Link,
     {
       ...props,
-      className: "block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out " + className,
+      className: "block w-full px-4 py-2 text-start text-sm leading-5 text-slate-300 hover:bg-[#1C2333] hover:text-white focus:outline-none focus:bg-[#1C2333] transition duration-150 ease-in-out " + className,
       children
     }
   );
@@ -186,14 +186,21 @@ function Authenticated({ user, header, children }) {
   return /* @__PURE__ */ jsxs("div", { className: "min-h-screen bg-[#0E1116] text-[#E5E7EB] flex flex-col font-sans", children: [
     /* @__PURE__ */ jsx(SeoHead, { robots: "noindex,nofollow" }),
     /* @__PURE__ */ jsxs("nav", { className: "bg-[#131823] border-b border-[#1C2333] sticky top-0 z-50 h-16", children: [
-      /* @__PURE__ */ jsx("div", { className: "max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8", children: /* @__PURE__ */ jsxs("div", { className: "flex justify-between h-16", children: [
-        /* @__PURE__ */ jsx("div", { className: "flex", children: /* @__PURE__ */ jsx("div", { className: "shrink-0 flex items-center", children: /* @__PURE__ */ jsxs(Link, { href: "/", className: "flex items-center gap-3 group", children: [
-          /* @__PURE__ */ jsx("div", { className: "flex h-10 w-10 items-center justify-center bg-[#111622] border border-[#1C2333] rounded-lg p-0.5 transition duration-150 group-hover:border-indigo-500/30", children: /* @__PURE__ */ jsx(ApplicationLogo, { className: "h-8 w-8" }) }),
-          /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
-            /* @__PURE__ */ jsx("span", { className: "font-serif text-base text-white font-semibold transition group-hover:text-indigo-400", children: "Linea di gioco" }),
-            /* @__PURE__ */ jsx("span", { className: "text-[10px] uppercase tracking-wider text-indigo-400 font-mono border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 rounded", children: "Admin" })
-          ] })
-        ] }) }) }),
+      /* @__PURE__ */ jsx("div", { className: "max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8", children: /* @__PURE__ */ jsxs("div", { className: "flex justify-between h-16", children: [
+        /* @__PURE__ */ jsx("div", { className: "flex", children: /* @__PURE__ */ jsx("div", { className: "shrink-0 flex items-center", children: /* @__PURE__ */ jsxs(
+          Link,
+          {
+            href: "/",
+            className: "flex items-center gap-3 group",
+            children: [
+              /* @__PURE__ */ jsx("div", { className: "flex h-10 w-10 items-center justify-center bg-[#111622] border border-[#1C2333] rounded-lg p-0.5 transition duration-150 group-hover:border-indigo-500/30", children: /* @__PURE__ */ jsx(ApplicationLogo, { className: "h-8 w-8" }) }),
+              /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
+                /* @__PURE__ */ jsx("span", { className: "font-serif text-base text-white font-semibold transition group-hover:text-indigo-400", children: "Linea di gioco" }),
+                /* @__PURE__ */ jsx("span", { className: "text-[10px] uppercase tracking-wider text-indigo-400 font-mono border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 rounded", children: "Admin" })
+              ] })
+            ]
+          }
+        ) }) }),
         /* @__PURE__ */ jsxs("div", { className: "hidden sm:flex sm:items-center sm:ms-6 gap-4", children: [
           /* @__PURE__ */ jsx("div", { className: "ms-3 relative", children: /* @__PURE__ */ jsxs(Dropdown, { children: [
             /* @__PURE__ */ jsx(Dropdown.Trigger, { children: /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-md", children: /* @__PURE__ */ jsxs(
@@ -225,24 +232,8 @@ function Authenticated({ user, header, children }) {
               }
             ) }) }),
             /* @__PURE__ */ jsxs(Dropdown.Content, { contentClasses: "py-1 bg-[#131823] border border-[#1C2333] text-[#E5E7EB]", children: [
-              /* @__PURE__ */ jsx(
-                Dropdown.Link,
-                {
-                  href: route("profile.edit"),
-                  className: "text-slate-300 hover:bg-[#1C2333] hover:text-white",
-                  children: "Profile"
-                }
-              ),
-              /* @__PURE__ */ jsx(
-                Dropdown.Link,
-                {
-                  href: route("logout"),
-                  method: "post",
-                  as: "button",
-                  className: "text-slate-300 hover:bg-[#1C2333] hover:text-white",
-                  children: "Log Out"
-                }
-              )
+              /* @__PURE__ */ jsx(Dropdown.Link, { href: route("profile.edit"), children: "Profile" }),
+              /* @__PURE__ */ jsx(Dropdown.Link, { href: route("logout"), method: "post", as: "button", children: "Log Out" })
             ] })
           ] }) }),
           /* @__PURE__ */ jsx("div", { className: "ms-3", children: /* @__PURE__ */ jsx(
@@ -302,12 +293,42 @@ function Authenticated({ user, header, children }) {
           className: (showingNavigationDropdown ? "block" : "hidden") + " sm:hidden bg-[#131823] border-t border-[#1C2333]",
           children: [
             /* @__PURE__ */ jsx("div", { className: "pt-2 pb-3 space-y-1", children: [
-              { label: "Dashboard", href: route("admin.dashboard"), active: currentPath === "/admin/dashboard" || currentPath === "/admin" },
-              { label: "Articoli", href: route("admin.posts.index"), active: currentPath.startsWith("/admin/posts") },
-              { label: "Categorie", href: route("admin.categories.index"), active: currentPath.startsWith("/admin/categories") },
-              { label: "Tensioni", href: route("admin.tensions.index"), active: currentPath.startsWith("/admin/tensions") },
-              { label: "Media", href: route("admin.media.index"), active: currentPath.startsWith("/admin/media") },
-              { label: "Impostazioni", href: route("admin.settings.index"), active: currentPath.startsWith("/admin/settings") }
+              {
+                label: "Dashboard",
+                href: route("admin.dashboard"),
+                active: currentPath === "/admin/dashboard" || currentPath === "/admin"
+              },
+              {
+                label: "Articoli",
+                href: route("admin.posts.index"),
+                active: currentPath.startsWith("/admin/posts")
+              },
+              {
+                label: "Categorie",
+                href: route("admin.categories.index"),
+                active: currentPath.startsWith(
+                  "/admin/categories"
+                )
+              },
+              {
+                label: "Tensioni",
+                href: route("admin.tensions.index"),
+                active: currentPath.startsWith(
+                  "/admin/tensions"
+                )
+              },
+              {
+                label: "Media",
+                href: route("admin.media.index"),
+                active: currentPath.startsWith("/admin/media")
+              },
+              {
+                label: "Impostazioni",
+                href: route("admin.settings.index"),
+                active: currentPath.startsWith(
+                  "/admin/settings"
+                )
+              }
             ].map((item) => /* @__PURE__ */ jsx(
               ResponsiveNavLink,
               {
@@ -350,7 +371,7 @@ function Authenticated({ user, header, children }) {
     ] }),
     /* @__PURE__ */ jsxs("div", { className: "flex flex-1", children: [
       /* @__PURE__ */ jsx(Sidebar, {}),
-      /* @__PURE__ */ jsx("main", { className: "flex-1 bg-[#0E1116] py-10 min-w-0", children: /* @__PURE__ */ jsx("div", { className: "max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8", children }) })
+      /* @__PURE__ */ jsx("main", { className: "flex-1 bg-[#0E1116] py-10 min-w-0", children: /* @__PURE__ */ jsx("div", { className: "max-w-[1600px] px-4 sm:px-6 lg:px-8 space-y-8", children }) })
     ] })
   ] });
 }
@@ -362,6 +383,46 @@ function normalizePath(url) {
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return normalized.length > 1 ? normalized.replace(/\/+$/, "") : normalized;
 }
+function cn(...classes) {
+  return classes.filter(Boolean).join(" ");
+}
+const Card = React.forwardRef(function Card2({ className, ...props }, ref) {
+  return /* @__PURE__ */ jsx(
+    "div",
+    {
+      ref,
+      className: cn("rounded-xl border border-[#1C2333] bg-[#131823] text-[#E5E7EB] shadow-sm", className),
+      ...props
+    }
+  );
+});
+const CardHeader = React.forwardRef(function CardHeader2({ className, ...props }, ref) {
+  return /* @__PURE__ */ jsx("div", { ref, className: cn("flex flex-col space-y-1.5 p-6", className), ...props });
+});
+const CardTitle = React.forwardRef(function CardTitle2({ className, ...props }, ref) {
+  return /* @__PURE__ */ jsx(
+    "h3",
+    {
+      ref,
+      className: cn("text-lg font-semibold leading-none tracking-tight text-white", className),
+      ...props
+    }
+  );
+});
+const CardDescription = React.forwardRef(function CardDescription2({ className, ...props }, ref) {
+  return /* @__PURE__ */ jsx("p", { ref, className: cn("text-sm text-slate-400", className), ...props });
+});
+const CardContent = React.forwardRef(function CardContent2({ className, ...props }, ref) {
+  return /* @__PURE__ */ jsx("div", { ref, className: cn("p-6 pt-0", className), ...props });
+});
+React.forwardRef(function CardFooter2({ className, ...props }, ref) {
+  return /* @__PURE__ */ jsx("div", { ref, className: cn("flex items-center p-6 pt-0", className), ...props });
+});
 export {
-  Authenticated as A
+  Authenticated as A,
+  Card as C,
+  CardContent as a,
+  CardDescription as b,
+  CardHeader as c,
+  CardTitle as d
 };

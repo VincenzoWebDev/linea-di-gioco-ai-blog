@@ -71,18 +71,10 @@ export default function Authenticated({ user, header, children }) {
                                     </Dropdown.Trigger>
 
                                     <Dropdown.Content contentClasses="py-1 bg-[#131823] border border-[#1C2333] text-[#E5E7EB]">
-                                        <Dropdown.Link
-                                            href={route("profile.edit")}
-                                            className="text-slate-300 hover:bg-[#1C2333] hover:text-white"
-                                        >
+                                        <Dropdown.Link href={route("profile.edit")}>
                                             Profile
                                         </Dropdown.Link>
-                                        <Dropdown.Link
-                                            href={route("logout")}
-                                            method="post"
-                                            as="button"
-                                            className="text-slate-300 hover:bg-[#1C2333] hover:text-white"
-                                        >
+                                        <Dropdown.Link href={route("logout")} method="post" as="button">
                                             Log Out
                                         </Dropdown.Link>
                                     </Dropdown.Content>
