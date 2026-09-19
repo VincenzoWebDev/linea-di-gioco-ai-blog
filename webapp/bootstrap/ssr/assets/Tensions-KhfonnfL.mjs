@@ -1,7 +1,8 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import { useRef, useEffect, useState, useMemo } from "react";
-import { C as Card, c as CardHeader, d as CardTitle, b as CardDescription, a as CardContent, A as Authenticated } from "./card-DEWmVoNM.mjs";
+import { A as Authenticated } from "./AuthenticatedLayout-DTDrBR2Y.mjs";
 import { router, useForm, Head } from "@inertiajs/react";
+import { C as Card, c as CardHeader, d as CardTitle, b as CardDescription, a as CardContent } from "./card-CC0R9nk3.mjs";
 import { Pencil, Trash2, ArrowUp, ArrowDown, MoveRight, Plus, Search } from "lucide-react";
 import { A as AdminPagination } from "./AdminPagination-CV67zCmE.mjs";
 import { M as Modal } from "./Modal-C7pW1JIc.mjs";

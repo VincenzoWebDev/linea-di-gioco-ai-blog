@@ -1,7 +1,8 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { useState } from "react";
-import { A as Authenticated, C as Card, c as CardHeader, d as CardTitle, b as CardDescription, a as CardContent } from "./card-DEWmVoNM.mjs";
+import { A as Authenticated } from "./AuthenticatedLayout-DTDrBR2Y.mjs";
 import { usePage, useForm, Head } from "@inertiajs/react";
+import { C as Card, c as CardHeader, d as CardTitle, b as CardDescription, a as CardContent } from "./card-CC0R9nk3.mjs";
 import { Settings as Settings$1, Share2, Layout, CheckCircle, Save } from "lucide-react";
 import { I as InputError } from "./InputError-cRVTeK4i.mjs";
 import "./ApplicationLogo-CQvrqD8g.mjs";

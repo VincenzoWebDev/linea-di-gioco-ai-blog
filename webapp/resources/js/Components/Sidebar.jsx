@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, usePage } from "@inertiajs/react";
 import {
     LayoutDashboard,
+    BookOpen,
     Newspaper,
     Tags,
     Globe2,
@@ -20,6 +21,12 @@ export default function Sidebar() {
             Icon: LayoutDashboard,
             isActive: (path) =>
                 path === "/admin/dashboard" || path === "/admin",
+        },
+        {
+            label: "Corso",
+            href: route("course.show"),
+            Icon: BookOpen,
+            isActive: (path) => path === "/course",
         },
         {
             label: "Articoli",

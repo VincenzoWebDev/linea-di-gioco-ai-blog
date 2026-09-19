@@ -1,9 +1,9 @@
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
-import React, { useState, createContext, useContext, Fragment as Fragment$1 } from "react";
+import { useState, createContext, useContext, Fragment as Fragment$1 } from "react";
 import { A as ApplicationLogo } from "./ApplicationLogo-CQvrqD8g.mjs";
 import { Link, usePage } from "@inertiajs/react";
 import { Transition } from "@headlessui/react";
-import { LayoutDashboard, Newspaper, Tags, Globe2, Settings, Image } from "lucide-react";
+import { LayoutDashboard, BookOpen, Newspaper, Tags, Globe2, Settings, Image } from "lucide-react";
 import { S as SeoHead } from "./SeoHead-Db0AKnQ7.mjs";
 const DropDownContext = createContext();
 const Dropdown = ({ children }) => {
@@ -87,6 +87,12 @@ function Sidebar() {
       href: route("admin.dashboard"),
       Icon: LayoutDashboard,
       isActive: (path) => path === "/admin/dashboard" || path === "/admin"
+    },
+    {
+      label: "Corso",
+      href: route("course.show"),
+      Icon: BookOpen,
+      isActive: (path) => path === "/course"
     },
     {
       label: "Articoli",
@@ -299,6 +305,11 @@ function Authenticated({ user, header, children }) {
                 active: currentPath === "/admin/dashboard" || currentPath === "/admin"
               },
               {
+                label: "Corso",
+                href: route("course.show"),
+                active: currentPath === "/course"
+              },
+              {
                 label: "Articoli",
                 href: route("admin.posts.index"),
                 active: currentPath.startsWith("/admin/posts")
@@ -383,46 +394,6 @@ function normalizePath(url) {
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return normalized.length > 1 ? normalized.replace(/\/+$/, "") : normalized;
 }
-function cn(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
-const Card = React.forwardRef(function Card2({ className, ...props }, ref) {
-  return /* @__PURE__ */ jsx(
-    "div",
-    {
-      ref,
-      className: cn("rounded-xl border border-[#1C2333] bg-[#131823] text-[#E5E7EB] shadow-sm", className),
-      ...props
-    }
-  );
-});
-const CardHeader = React.forwardRef(function CardHeader2({ className, ...props }, ref) {
-  return /* @__PURE__ */ jsx("div", { ref, className: cn("flex flex-col space-y-1.5 p-6", className), ...props });
-});
-const CardTitle = React.forwardRef(function CardTitle2({ className, ...props }, ref) {
-  return /* @__PURE__ */ jsx(
-    "h3",
-    {
-      ref,
-      className: cn("text-lg font-semibold leading-none tracking-tight text-white", className),
-      ...props
-    }
-  );
-});
-const CardDescription = React.forwardRef(function CardDescription2({ className, ...props }, ref) {
-  return /* @__PURE__ */ jsx("p", { ref, className: cn("text-sm text-slate-400", className), ...props });
-});
-const CardContent = React.forwardRef(function CardContent2({ className, ...props }, ref) {
-  return /* @__PURE__ */ jsx("div", { ref, className: cn("p-6 pt-0", className), ...props });
-});
-React.forwardRef(function CardFooter2({ className, ...props }, ref) {
-  return /* @__PURE__ */ jsx("div", { ref, className: cn("flex items-center p-6 pt-0", className), ...props });
-});
 export {
-  Authenticated as A,
-  Card as C,
-  CardContent as a,
-  CardDescription as b,
-  CardHeader as c,
-  CardTitle as d
+  Authenticated as A
 };

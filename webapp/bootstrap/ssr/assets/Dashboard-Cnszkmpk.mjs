@@ -1,7 +1,8 @@
 import { jsxs, jsx } from "react/jsx-runtime";
-import { C as Card, c as CardHeader, b as CardDescription, d as CardTitle, a as CardContent, A as Authenticated } from "./card-DEWmVoNM.mjs";
+import { A as Authenticated } from "./AuthenticatedLayout-DTDrBR2Y.mjs";
 import { Head } from "@inertiajs/react";
 import { Radio, Shield, Newspaper, Activity, CheckCircle, Clock, Cpu, FileEdit, Server, Zap, Rss, ArrowUpRight, Globe2, AlertTriangle } from "lucide-react";
+import { C as Card, c as CardHeader, b as CardDescription, d as CardTitle, a as CardContent } from "./card-CC0R9nk3.mjs";
 import { useState } from "react";
 import { ResponsiveContainer, LineChart, CartesianGrid, XAxis, YAxis, Tooltip, Line, BarChart, Bar, AreaChart, Area } from "recharts";
 import { a as formatDateTime } from "./formatters-BAb3XZ2i.mjs";

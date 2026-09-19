@@ -150,6 +150,11 @@ export default function Authenticated({ user, header, children }) {
                                     currentPath === "/admin",
                             },
                             {
+                                label: "Corso",
+                                href: route("course.show"),
+                                active: currentPath === "/course",
+                            },
+                            {
                                 label: "Articoli",
                                 href: route("admin.posts.index"),
                                 active: currentPath.startsWith("/admin/posts"),

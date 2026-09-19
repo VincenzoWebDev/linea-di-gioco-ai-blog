@@ -1,9 +1,10 @@
 import { jsxs, jsx } from "react/jsx-runtime";
-import { A as Authenticated, C as Card } from "./card-DEWmVoNM.mjs";
+import { A as Authenticated } from "./AuthenticatedLayout-DTDrBR2Y.mjs";
 import DeleteUserForm from "./DeleteUserForm-7QvZs9k4.mjs";
 import UpdatePasswordForm from "./UpdatePasswordForm-CXx4QBew.mjs";
 import UpdateProfileInformation from "./UpdateProfileInformationForm-B3aEu3jM.mjs";
 import { Head } from "@inertiajs/react";
+import { C as Card } from "./card-CC0R9nk3.mjs";
 import "react";
 import "./ApplicationLogo-CQvrqD8g.mjs";
 import "./SeoHead-Db0AKnQ7.mjs";

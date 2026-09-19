@@ -1,7 +1,8 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { useState, useRef, useMemo, useEffect } from "react";
-import { A as Authenticated, C as Card, c as CardHeader, d as CardTitle, b as CardDescription, a as CardContent } from "./card-DEWmVoNM.mjs";
+import { A as Authenticated } from "./AuthenticatedLayout-DTDrBR2Y.mjs";
 import { useForm, Head, Link, router } from "@inertiajs/react";
+import { C as Card, c as CardHeader, d as CardTitle, b as CardDescription, a as CardContent } from "./card-CC0R9nk3.mjs";
 import { M as Modal } from "./Modal-C7pW1JIc.mjs";
 import { I as InputError } from "./InputError-cRVTeK4i.mjs";
 import { Plus, Search, X, Pencil, Trash2 } from "lucide-react";

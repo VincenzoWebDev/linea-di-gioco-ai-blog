@@ -3,6 +3,7 @@
 use App\Http\Controllers\Blog\ArticleController;
 use App\Http\Controllers\Blog\HomeController;
 use App\Http\Controllers\CookieConsentController;
+use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
@@ -53,6 +54,12 @@ Route::prefix('articoli')->name('blog.articles.')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::get('/course', [CourseController::class, 'index'])->name('course.show');
+    Route::get('/course/lessons/{lesson}/video', [CourseController::class, 'video'])
+        ->whereNumber('lesson')
+        ->name('course.video');
+    Route::post('/course/progress', [CourseController::class, 'storeProgress'])->name('course.progress');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
