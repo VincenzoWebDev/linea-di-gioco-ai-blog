@@ -49,6 +49,7 @@ class CoursePlayerTest extends TestCase
                 ->where('course.title', 'Corso test')
                 ->has('course.courses', 1)
                 ->has('course.lessons', 2)
+                ->where('course.lessons.0.chapter_title', 'Lezioni')
             );
     }
 
@@ -104,6 +105,27 @@ class CoursePlayerTest extends TestCase
             ->assertJsonValidationErrors('lesson_id');
     }
 
+    public function test_progress_can_be_saved_without_course_key_for_backward_compatibility(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->postJson('/course/progress', [
+                'lesson_id' => 1,
+                'position_seconds' => 42,
+                'completed' => false,
+            ])
+            ->assertOk()
+            ->assertJsonPath('progress.position_seconds', 42);
+
+        $this->assertDatabaseHas('course_progress', [
+            'user_id' => $user->id,
+            'course_id' => 'test-course:default',
+            'lesson_id' => 1,
+            'position_seconds' => 42,
+        ]);
+    }
+
     public function test_authenticated_user_receives_x_accel_redirect_for_existing_lesson_video(): void
     {
         Storage::fake('local');
@@ -146,7 +168,8 @@ class CoursePlayerTest extends TestCase
                 ->where('course.title', 'Corso Proxmox')
                 ->has('course.courses', 2)
                 ->has('course.lessons', 1)
-                ->where('course.lessons.0.title', '1 - Introduzione / 1 - Perche usare Proxmox')
+                ->where('course.lessons.0.chapter_title', '1 - Introduzione')
+                ->where('course.lessons.0.title', '1 - Perche usare Proxmox')
             );
 
         $this->actingAs($user)

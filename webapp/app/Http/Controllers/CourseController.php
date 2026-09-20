@@ -31,6 +31,7 @@ class CourseController extends Controller
                 return [
                     'id' => $lesson['id'],
                     'title' => $lesson['title'],
+                    'chapter_title' => $lesson['chapter_title'],
                     'video_url' => route('course.video', [
                         'lesson' => $lesson['id'],
                         'course' => $lesson['course_key'],
@@ -94,13 +95,16 @@ class CourseController extends Controller
     public function storeProgress(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'course_key' => ['required', 'string'],
+            'course_key' => ['sometimes', 'string'],
             'lesson_id' => ['required', 'integer', 'min:1'],
             'position_seconds' => ['required', 'numeric', 'min:0', 'max:864000'],
             'completed' => ['sometimes', 'boolean'],
         ]);
 
-        $selectedCourse = $this->courseByKey((string) $validated['course_key'], $this->courses());
+        $courses = $this->courses();
+        $selectedCourse = isset($validated['course_key'])
+            ? $this->courseByKey((string) $validated['course_key'], $courses)
+            : $this->selectedCourse($request, $courses);
         $lesson = $selectedCourse ? $this->findLesson((int) $validated['lesson_id'], $selectedCourse) : null;
 
         if (! $lesson) {
@@ -190,6 +194,7 @@ class CourseController extends Controller
             ->map(fn (array $lesson) => [
                 'id' => (int) ($lesson['id'] ?? 0),
                 'title' => (string) ($lesson['title'] ?? 'Lezione'),
+                'chapter_title' => (string) ($lesson['chapter_title'] ?? 'Lezioni'),
                 'course_key' => $course['key'],
                 'file' => $this->normalizeLessonFile((string) ($lesson['file'] ?? '')),
             ])
@@ -208,12 +213,17 @@ class CourseController extends Controller
             ->filter(fn (string $path) => $this->isSafeLessonFile($path))
             ->sort(fn (string $first, string $second) => strnatcasecmp($first, $second))
             ->values()
-            ->map(fn (string $file, int $index) => [
-                'id' => $index + 1,
-                'title' => $this->lessonTitleFromPath($file, $course),
-                'course_key' => $course['key'],
-                'file' => $file,
-            ]);
+            ->map(function (string $file, int $index) use ($course) {
+                $lessonLabels = $this->lessonLabelsFromPath($file, $course);
+
+                return [
+                    'id' => $index + 1,
+                    'title' => $lessonLabels['title'],
+                    'chapter_title' => $lessonLabels['chapter_title'],
+                    'course_key' => $course['key'],
+                    'file' => $file,
+                ];
+            });
     }
 
     private function findLesson(int $lessonId, array $course): ?array
@@ -264,17 +274,23 @@ class CourseController extends Controller
             ->implode('/');
     }
 
-    private function lessonTitleFromPath(string $file, array $course): string
+    private function lessonLabelsFromPath(string $file, array $course): array
     {
         if ($course['path'] !== '' && str_starts_with($file, $course['path'].'/')) {
             $file = Str::after($file, $course['path'].'/');
         }
 
         $withoutExtension = preg_replace('/\.[^.]+$/', '', $file) ?: $file;
-
-        return collect(explode('/', $withoutExtension))
+        $parts = collect(explode('/', $withoutExtension))
             ->map(fn (string $part) => trim($part))
             ->filter()
-            ->implode(' / ');
+            ->values();
+
+        return [
+            'chapter_title' => $parts->count() > 1
+                ? $parts->slice(0, -1)->implode(' / ')
+                : 'Lezioni',
+            'title' => $parts->last() ?: 'Lezione',
+        ];
     }
 }

@@ -3,6 +3,7 @@ import { Head, router } from "@inertiajs/react";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import {
     AlertCircle,
+    ChevronDown,
     Check,
     Circle,
     Clock,
@@ -70,6 +71,7 @@ export default function Show({ auth, course }) {
                     headers: {
                         "Content-Type": "application/json",
                         "X-CSRF-TOKEN": getCsrfToken(),
+                        "X-Requested-With": "XMLHttpRequest",
                         Accept: "application/json",
                     },
                     credentials: "same-origin",
@@ -79,11 +81,10 @@ export default function Show({ auth, course }) {
                         position_seconds: roundedPosition,
                         completed,
                     }),
-                    keepalive: true,
                 });
 
                 if (!response.ok) {
-                    throw new Error("Salvataggio non riuscito.");
+                    throw new Error(await progressErrorMessage(response));
                 }
 
                 const payload = await response.json();
@@ -99,7 +100,7 @@ export default function Show({ auth, course }) {
                 setStatus("saved");
             } catch (error) {
                 setStatus("error");
-                setErrorMessage("Non riesco a salvare il progresso adesso.");
+                setErrorMessage(error.message || "Non riesco a salvare il progresso adesso.");
             }
         },
         [course.key],
@@ -197,7 +198,7 @@ export default function Show({ auth, course }) {
         <AuthenticatedLayout user={auth.user}>
             <Head title={course.title} />
 
-            <div className="mx-auto max-w-6xl space-y-6">
+            <div className="mx-auto w-full max-w-6xl space-y-6 overflow-x-hidden">
                 <CourseHeader
                     title={course.title}
                     courseKey={course.key}
@@ -208,13 +209,13 @@ export default function Show({ auth, course }) {
                 />
 
                 {selectedLesson ? (
-                    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-                        <section className="min-w-0 space-y-4">
-                            <div className="overflow-hidden rounded-lg border border-[#1C2333] bg-black">
+                    <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+                        <section className="min-w-0 max-w-full space-y-4">
+                            <div className="w-full max-w-full overflow-hidden rounded-lg border border-[#1C2333] bg-black">
                                 <video
                                     key={selectedLesson.id}
                                     ref={videoRef}
-                                    className="aspect-video w-full bg-black"
+                                    className="block aspect-video h-auto w-full max-w-full bg-black"
                                     src={selectedLesson.video_url}
                                     controls
                                     preload="metadata"
@@ -235,6 +236,9 @@ export default function Show({ auth, course }) {
                                 <h2 className="mt-2 text-xl font-semibold text-white">
                                     {selectedLesson.title}
                                 </h2>
+                                <p className="mt-1 text-sm text-slate-500">
+                                    {selectedLesson.chapter_title}
+                                </p>
                                 <p className="mt-2 flex items-center gap-2 text-sm text-slate-400">
                                     <Clock className="h-4 w-4" />
                                     {resumeLabel(progressByLesson[selectedLesson.id])}
@@ -327,55 +331,122 @@ function CourseHeader({ title, courseKey, courses, lessons, progressByLesson, st
 }
 
 function LessonList({ lessons, selectedLessonId, progressByLesson, onSelect }) {
+    const chapters = useMemo(() => groupLessonsByChapter(lessons), [lessons]);
+    const selectedLesson = lessons.find((lesson) => lesson.id === selectedLessonId);
+    const [openChapters, setOpenChapters] = useState(() => ({
+        [selectedLesson?.chapter_title ?? chapters[0]?.title ?? "Lezioni"]: true,
+    }));
+
+    useEffect(() => {
+        if (selectedLesson?.chapter_title) {
+            setOpenChapters((current) => ({
+                ...current,
+                [selectedLesson.chapter_title]: true,
+            }));
+        }
+    }, [selectedLesson?.chapter_title]);
+
+    const toggleChapter = (chapterTitle) => {
+        setOpenChapters((current) => ({
+            ...current,
+            [chapterTitle]: !current[chapterTitle],
+        }));
+    };
+
     return (
-        <aside className="rounded-lg border border-[#1C2333] bg-[#111622]">
-            <div className="border-b border-[#1C2333] px-4 py-3">
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300">
-                    Lezioni
-                </h2>
+        <aside className="min-w-0 rounded-lg border border-[#1C2333] bg-[#111622] lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)]">
+            <div className="flex items-center justify-between gap-3 border-b border-[#1C2333] px-4 py-3">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300">Lezioni</h2>
+                <span className="text-xs text-slate-500">{lessons.length}</span>
             </div>
-            <div className="divide-y divide-[#1C2333]">
-                {lessons.map((lesson) => {
-                    const progress = progressByLesson[lesson.id];
-                    const isSelected = lesson.id === selectedLessonId;
-                    const Icon = progress?.completed ? Check : isSelected ? Play : Circle;
+            <div className="max-h-[55vh] overflow-y-auto lg:max-h-[calc(100vh-10.5rem)]">
+                {chapters.map((chapter) => {
+                    const isOpen = openChapters[chapter.title] ?? false;
+                    const completed = chapter.lessons.filter(
+                        (lesson) => progressByLesson[lesson.id]?.completed,
+                    ).length;
 
                     return (
-                        <button
-                            key={lesson.id}
-                            type="button"
-                            onClick={() => onSelect(lesson)}
-                            className={`flex w-full items-center gap-3 px-4 py-3 text-left transition ${
-                                isSelected
-                                    ? "bg-indigo-500/10 text-white"
-                                    : "text-slate-300 hover:bg-[#131823]"
-                            }`}
-                        >
-                            <span
-                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md border ${
-                                    progress?.completed
-                                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                                        : isSelected
-                                          ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-300"
-                                          : "border-[#253047] bg-[#131823] text-slate-500"
-                                }`}
+                        <section key={chapter.title} className="border-b border-[#1C2333] last:border-b-0">
+                            <button
+                                type="button"
+                                onClick={() => toggleChapter(chapter.title)}
+                                className="flex w-full items-center gap-3 px-4 py-3 text-left text-slate-200 transition hover:bg-[#131823]"
                             >
-                                <Icon className="h-4 w-4" />
-                            </span>
-                            <span className="min-w-0 flex-1">
-                                <span className="block truncate text-sm font-medium">
-                                    {lesson.title}
+                                <ChevronDown
+                                    className={`h-4 w-4 shrink-0 text-slate-500 transition ${isOpen ? "rotate-0" : "-rotate-90"}`}
+                                />
+                                <span className="min-w-0 flex-1">
+                                    <span className="block truncate text-sm font-semibold">{chapter.title}</span>
+                                    <span className="mt-0.5 block text-xs text-slate-500">
+                                        {completed}/{chapter.lessons.length} completate
+                                    </span>
                                 </span>
-                                <span className="mt-1 block text-xs text-slate-500">
-                                    {resumeLabel(progress)}
-                                </span>
-                            </span>
-                        </button>
+                            </button>
+
+                            {isOpen && (
+                                <div className="divide-y divide-[#1C2333]/70 border-t border-[#1C2333]/70">
+                                    {chapter.lessons.map((lesson) => {
+                                        const progress = progressByLesson[lesson.id];
+                                        const isSelected = lesson.id === selectedLessonId;
+                                        const Icon = progress?.completed ? Check : isSelected ? Play : Circle;
+
+                                        return (
+                                            <button
+                                                key={lesson.id}
+                                                type="button"
+                                                onClick={() => onSelect(lesson)}
+                                                className={`flex w-full items-center gap-3 px-4 py-3 text-left transition ${
+                                                    isSelected
+                                                        ? "bg-indigo-500/10 text-white"
+                                                        : "text-slate-300 hover:bg-[#131823]"
+                                                }`}
+                                            >
+                                                <span
+                                                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md border ${
+                                                        progress?.completed
+                                                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                                                            : isSelected
+                                                              ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-300"
+                                                              : "border-[#253047] bg-[#131823] text-slate-500"
+                                                    }`}
+                                                >
+                                                    <Icon className="h-4 w-4" />
+                                                </span>
+                                                <span className="min-w-0 flex-1">
+                                                    <span className="block truncate text-sm font-medium">
+                                                        {lesson.title}
+                                                    </span>
+                                                    <span className="mt-1 block text-xs text-slate-500">
+                                                        {resumeLabel(progress)}
+                                                    </span>
+                                                </span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            )}
+                        </section>
                     );
                 })}
             </div>
         </aside>
     );
+}
+
+function groupLessonsByChapter(lessons) {
+    return lessons.reduce((chapters, lesson) => {
+        const title = lesson.chapter_title || "Lezioni";
+        const existing = chapters.find((chapter) => chapter.title === title);
+
+        if (existing) {
+            existing.lessons.push(lesson);
+        } else {
+            chapters.push({ title, lessons: [lesson] });
+        }
+
+        return chapters;
+    }, []);
 }
 
 function isComplete(video, thresholdSeconds) {
@@ -425,4 +496,23 @@ function statusText(status) {
 
 function getCsrfToken() {
     return document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") ?? "";
+}
+
+async function progressErrorMessage(response) {
+    if (response.status === 419) {
+        return "Sessione scaduta: ricarica la pagina e accedi di nuovo.";
+    }
+
+    if (response.status === 422) {
+        try {
+            const payload = await response.json();
+            const firstError = Object.values(payload.errors ?? {})?.[0]?.[0];
+
+            return firstError || "Dati progresso non validi.";
+        } catch (error) {
+            return "Dati progresso non validi.";
+        }
+    }
+
+    return "Non riesco a salvare il progresso adesso.";
 }
